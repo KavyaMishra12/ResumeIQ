@@ -1,0 +1,10 @@
+.DS_Store
+
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/uploads/
+backend/resume.pdf
+
+*.pyc
+.env

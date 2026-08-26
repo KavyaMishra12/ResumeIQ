@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeIQ — AI Resume Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        Resume<span>IQ</span>
+    </div>
+
+    <div class="nav-label">
+        AI Resume Intelligence
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">SMART ATS ANALYSIS</p>
+
+        <h1>
+            Know how well your
+            <span>resume matches.</span>
+        </h1>
+
+        <p class="subtitle">
+            Upload your resume and compare it against any job description
+            to uncover strengths, gaps, and relevance.
+        </p>
+    </section>
+
+
+    <section class="analyzer">
+
+        <div class="input-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Upload Resume</h2>
+                    <p>PDF format supported</p>
+                </div>
+
+                <div class="card-icon">01</div>
+            </div>
+
+            <label class="upload-area" for="resume">
+
+                <div class="upload-icon">↑</div>
+
+                <strong id="file-name">
+                    Choose your resume
+                </strong>
+
+                <span>
+                    Click to browse your files
+                </span>
+
+            </label>
+
+            <input
+                type="file"
+                id="resume"
+                accept=".pdf"
+                hidden
+            >
+
+        </div>
+
+
+        <div class="input-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Job Description</h2>
+                    <p>Paste the role requirements</p>
+                </div>
+
+                <div class="card-icon">02</div>
+            </div>
+
+            <textarea
+                id="job-description"
+                placeholder="Paste the job description here..."
+            ></textarea>
+
+        </div>
+
+    </section>
+
+
+    <button
+        id="analyze-btn"
+        class="analyze-btn"
+    >
+        Analyze Resume
+        <span>→</span>
+    </button>
+
+
+    <div id="loading" class="loading hidden">
+
+        <div class="loader"></div>
+
+        <p>Analyzing your resume...</p>
+
+    </div>
+
+
+    <section id="results" class="results hidden">
+
+        <div class="results-top">
+
+            <div>
+                <p class="eyebrow">ANALYSIS COMPLETE</p>
+
+                <h2>Resume Intelligence Report</h2>
+
+                <p class="results-subtitle">
+                    A structured comparison between your resume
+                    and the selected job description.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="score-layout">
+
+            <div class="score-card">
+
+                <div class="score-ring">
+                    <div class="score-inner">
+                        <span id="ats-score">0</span>
+                        <small>/100</small>
+                    </div>
+                </div>
+
+                <div class="score-copy">
+
+                    <span class="mini-label">
+                        ATS COMPATIBILITY
+                    </span>
+
+                    <h3 id="score-title">
+                        Resume Score
+                    </h3>
+
+                    <p id="score-message">
+                        Your resume analysis is ready.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="metric-grid">
+
+                <div class="metric-card">
+
+                    <span>Skill Match</span>
+
+                    <strong id="skill-score">
+                        0%
+                    </strong>
+
+                    <small>
+                        Required + preferred skills
+                    </small>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span>Project Relevance</span>
+
+                    <strong id="project-score">
+                        0%
+                    </strong>
+
+                    <small>
+                        Project-to-role alignment
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">SKILLS</p>
+                <h2>Match Breakdown</h2>
+            </div>
+        </div>
+
+
+        <div class="skills-grid">
+
+            <div class="analysis-card matched-card">
+
+                <div class="analysis-card-header">
+
+                    <div>
+                        <span class="status-dot matched-dot"></span>
+                        <h3>Matched Skills</h3>
+                    </div>
+
+                    <span class="status-label matched-label">
+                        PRESENT
+                    </span>
+
+                </div>
+
+                <div
+                    id="matched-skills"
+                    class="skill-list"
+                ></div>
+
+            </div>
+
+
+            <div class="analysis-card missing-card">
+
+                <div class="analysis-card-header">
+
+                    <div>
+                        <span class="status-dot missing-dot"></span>
+                        <h3>Missing Skills</h3>
+                    </div>
+
+                    <span class="status-label missing-label">
+                        GAP
+                    </span>
+
+                </div>
+
+                <div
+                    id="missing-skills"
+                    class="skill-list"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-heading project-heading">
+
+            <div>
+                <p class="eyebrow">PROJECT INTELLIGENCE</p>
+                <h2>Project Relevance</h2>
+            </div>
+
+        </div>
+
+
+        <div
+            id="project-results"
+            class="project-list"
+        ></div>
+
+
+        <div class="section-heading suggestion-heading">
+
+            <div>
+                <p class="eyebrow">ACTION PLAN</p>
+                <h2>How to Improve Your Resume</h2>
+
+                <p class="results-subtitle">
+                    Suggestions are based on the gaps
+                    identified against this role.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div
+            id="suggestions-results"
+            class="suggestion-list"
+        ></div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
